@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-public class PlayerControls : MonoBehaviour
+public class PlayerInputManager : MonoBehaviour, InputActions.IPlayerActions
 {
     #region Values
     [HideInInspector] public UnityEvent Used, UseCanceled, AltUsed;
@@ -13,6 +13,29 @@ public class PlayerControls : MonoBehaviour
     #region References
     [HideInInspector] public Player Player;
     #endregion
+
+    private InputActions _inputActions;
+
+    void Awake()
+    {
+        _inputActions = new InputActions();
+        _inputActions.Player.AddCallbacks(this);
+    }
+
+    void OnEnable()
+    {
+        _inputActions.Player.Enable();
+    }
+
+    void OnDisable()
+    {
+        _inputActions.Player.Disable();
+    }
+
+    void OnDestroy()
+    {
+        _inputActions.Dispose();
+    }
 
     private void Start() //потом переснести отсюда
     {
@@ -45,6 +68,10 @@ public class PlayerControls : MonoBehaviour
         }
     }
 
+    public void OnPickUp(InputAction.CallbackContext context) { }
+
+    public void OnThrow(InputAction.CallbackContext context) { }
+
     public void OnPickUpThrow(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -56,8 +83,8 @@ public class PlayerControls : MonoBehaviour
     public void OnAim(InputAction.CallbackContext context) =>
         Player.CamAimController.Aim(context.performed);
 
-    public void OnMousePosition(InputAction.CallbackContext context) => 
+    public void OnMousePosition(InputAction.CallbackContext context) =>
         MousePosition = context.ReadValue<Vector2>();
 
-    public void OnPause(InputAction.CallbackContext context) {}
+    public void OnPause(InputAction.CallbackContext context) { }
 }

@@ -45,7 +45,7 @@ public class CharacterItemManager : MonoBehaviour
         GameObject nearestWeapon = null;
         float nearestDistance = float.MaxValue;
 
-        Weapon[] weapons = FindObjectsByType<Weapon>(FindObjectsSortMode.None);
+        Weapon[] weapons = FindObjectsByType<Weapon>();
         foreach (Weapon weapon in weapons)
         {
             if (weapon.transform.GetComponentInParent<Character>() != null) continue;

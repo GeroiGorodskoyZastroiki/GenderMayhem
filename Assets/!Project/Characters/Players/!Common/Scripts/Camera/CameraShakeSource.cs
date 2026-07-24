@@ -12,7 +12,7 @@ public class CameraShakeSource : MonoBehaviour
 
     void Awake()
     {
-        _cameraShakeController = FindFirstObjectByType<CameraShakeController>();
+        _cameraShakeController = FindAnyObjectByType<CameraShakeController>();
     }
 
     public void Shake() => _cameraShakeController.Shake(Duration, Amplitude, Frequency);

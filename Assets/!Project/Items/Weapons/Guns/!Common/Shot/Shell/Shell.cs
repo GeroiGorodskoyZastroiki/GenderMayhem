@@ -40,7 +40,7 @@ public class Shell : MonoBehaviour
 
     void IgnoreCharactersCollisions()
     {
-        var characters = FindObjectsByType<Character>(FindObjectsSortMode.None);
+        var characters = FindObjectsByType<Character>();
         foreach (var character in characters)
         {
             var colliders = character.gameObject.GetComponentsInChildren<Collider2D>();
@@ -51,7 +51,7 @@ public class Shell : MonoBehaviour
 
     void IgnoreShellsCollisions()
     {
-        var shells = FindObjectsByType<Shell>(FindObjectsSortMode.None);
+        var shells = FindObjectsByType<Shell>();
         foreach (var shell in shells)
             Physics2D.IgnoreCollision(shell.GetComponent<BoxCollider2D>(), _collider);
     }

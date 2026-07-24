@@ -443,9 +443,10 @@ MonoBehaviour:
   MaxAmmo: 20
   Ammo:
     value: 0
-  ReloadTime: 0.45
-  CycleTime: 0.025
+  CycleTime: 0.05
   IsCycling: 0
+  ReloadTime: 0.45
+  IsReloading: 0
   GunUtilities:
     BulletPoint: {fileID: 0}
     ShellPoint: {fileID: 0}
