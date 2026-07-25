@@ -1,6 +1,6 @@
 # 🌈 Gender Mayhem
 
-Бла бла бла
+Top-Down Shooter, который представляет из себя анталогию миссий про конфликты в современном обществе, киберпанк, постмодерн, экстремизм и терроризм.
 
 ## 📄 Документация
 
@@ -11,10 +11,11 @@
 Находится в Assets/Docs/Editor:
 
 - [📁 Структура проекта](./Assets/Docs/Editor/PROJECT_STRUCTURE.md)
-- [👨‍💻 Правила разработки](./Assets/Docs/Editor/CODING_CONVENTION.md)
-- [🏷️ Правила именования](./Assets/Docs/Editor/NAMING_CONVENTION.md)
+- [👨‍💻 Правила разработки](./Assets/Docs/Editor/CODING.md)
+- [🏷️ Правила именования](./Assets/Docs/Editor/NAMING.md)
 - [🔧 Troubleshooting](./Assets/Docs/Editor/TROUBLESHOOTING.md)
-- [🎮 Правила работы в Unity](./Assets/Docs/Editor/UNITY_CONVENTION.md)
+- [🎮 Правила работы в Unity](./Assets/Docs/Editor/UNITY.md)
+- [🔀 Git](./Assets/Docs/Editor/GIT.md)
 
 ### ✨ Документация по фичам и системам
 

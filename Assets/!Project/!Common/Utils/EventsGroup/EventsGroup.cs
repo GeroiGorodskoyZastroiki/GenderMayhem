@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
 
-public class EventsGroup : SerializedMonoBehaviour
+[Serializable]
+public class EventsGroup
 {
     public List<SpecificEvent<Enum>> Events = new();
 

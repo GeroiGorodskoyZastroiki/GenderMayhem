@@ -421,8 +421,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c57528d826ffee741a683cfea452ce2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ActionEventsGroup:
-    ActionEvents: []
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: AmmoIsOut
+      Entry: 6
+      Data: 
+  EventsGroup:
+    Events:
+    - Value:
+        rid: 1949937168496984163
+      Event:
+        _PersistentCalls:
+        - _Target: {fileID: 573035071267830833}
+          _MemberName: Attack
+          _PersistentArguments: []
   _sleepVelocity: 0.1
   _ignoreVelocity: 30
   Rigidbody: {fileID: 0}
@@ -455,3 +474,10 @@ MonoBehaviour:
     Shell: {fileID: 2920767643987161358, guid: 56e41c4af5b14194080fbebd736af473, type: 3}
     Magazine: {fileID: 1295682356239836410, guid: 94335bb893852fc4e98cae88020920cb, type: 3}
   Spread: 10
+  references:
+    version: 2
+    RefIds:
+    - rid: 1949937168496984163
+      type: {class: AISense, ns: , asm: Assembly-CSharp}
+      data:
+        value__: 0

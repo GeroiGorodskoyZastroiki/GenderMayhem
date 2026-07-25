@@ -1,11 +1,10 @@
-using GenderMayhem.Actions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-public abstract class Item : MonoBehaviour
+public abstract class Item : SerializedMonoBehaviour
 {
     #region Values
-    [ReadOnly] public ActionEventsGroup ActionEventsGroup;
+    public EventsGroup EventsGroup;
     [SerializeField] private float _sleepVelocity = 0.1f;
     [SerializeField] private float _ignoreVelocity = 30f;
     #endregion
@@ -27,6 +26,7 @@ public abstract class Item : MonoBehaviour
         SpriteRenderer = GetComponent<SpriteRenderer>();
         Collider = GetComponent<PolygonCollider2D>();
         AudioSourceEmitter = GetComponent<AudioSourceEmitter>();
+        EventsGroup = GetComponent<EventsGroup>();
     }
 
     void Update()

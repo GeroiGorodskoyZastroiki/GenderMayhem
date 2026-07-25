@@ -2,7 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections.Generic;
-using GenderMayhem.Actions;
 
 public class Rifle : Gun
 {
@@ -12,8 +11,8 @@ public class Rifle : Gun
     {
         base.Awake();
 
-        var useCanceledActions = new List<UnityAction> { new(StopAttack) };
-        ActionEventsGroup.ActionEvents.Add(new ActionEvent(typeof(ItemAction), ItemAction.UseCanceled, useCanceledActions));
+        // var useCanceledActions = new List<UnityAction> { new(StopAttack) };
+        // ActionEventsGroup.ActionEvents.Add(new ActionEvent(typeof(ItemAction), ItemAction.UseCanceled, useCanceledActions));
     }
 
     public override void Fire()

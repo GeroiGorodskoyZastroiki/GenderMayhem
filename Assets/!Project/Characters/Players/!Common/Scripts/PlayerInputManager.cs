@@ -1,4 +1,3 @@
-using GenderMayhem.Actions;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -51,11 +50,11 @@ public class PlayerInputManager : MonoBehaviour, InputActions.IPlayerActions
         if (context.performed)
         {
             if (Player.WeaponController.IsCooldown) return;
-            if (Player.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(ItemAction.Use))
+            if (Player.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.Use))
                 Used.Invoke();
         }
         if (context.canceled)
-            if (Player.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(ItemAction.UseCanceled))
+            if (Player.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.UseCanceled))
                 UseCanceled.Invoke();
     }
 
@@ -63,7 +62,7 @@ public class PlayerInputManager : MonoBehaviour, InputActions.IPlayerActions
     {
         if (context.performed && Player.StateController.StateId == CharacterStateId.Idle)
         {
-            if (Player.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(ItemAction.AltUse))
+            if (Player.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.AltUse))
                 AltUsed.Invoke();
         }
     }

@@ -1,8 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using GenderMayhem.Actions;
-using System.Collections.Generic;
-using UnityEngine.Events;
 using Sirenix.OdinInspector;
 using System;
 using R3;
@@ -33,8 +30,8 @@ public abstract class Gun : Weapon
         // var altUseActions = new List<UnityAction> { new(AltAttack) };
         // ActionEventsGroup.ActionEvents.Add(new ActionEvent(typeof(ItemAction), ItemAction.AltUse, altUseActions));
 
-        var reloadActions = new List<UnityAction> { new(() => StartCoroutine(Reload())) };
-        ActionEventsGroup.ActionEvents.Add(new ActionEvent(typeof(WeaponAction), WeaponAction.Reload, reloadActions));
+        // var reloadActions = new List<UnityAction> { new(() => StartCoroutine(Reload())) };
+        // ActionEventsGroup.ActionEvents.Add(new ActionEvent(typeof(WeaponAction), WeaponAction.Reload, reloadActions));
 
         Ammo.Value = MaxAmmo;
 

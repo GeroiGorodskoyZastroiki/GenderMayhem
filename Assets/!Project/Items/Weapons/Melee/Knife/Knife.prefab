@@ -302,8 +302,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f2fa58bd2838f84fa143660fa2f4c13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ActionEventsGroup:
-    ActionEvents: []
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  EventsGroup:
+    Events: []
   _sleepVelocity: 0.1
   _ignoreVelocity: 30
   Rigidbody: {fileID: 0}
@@ -322,3 +331,6 @@ MonoBehaviour:
   HitSoundEmitData: {fileID: 11400000, guid: a1fc50ebe7031c44394a8f96725dab00, type: 2}
   IsLethal: 1
   CooldownTime: 0.125
+  references:
+    version: 2
+    RefIds: []

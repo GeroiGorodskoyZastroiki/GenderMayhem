@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SoundEmitData", menuName = "ScriptableObjects/SoundEmitData", order = 1)]
+[CreateAssetMenu(fileName = "SoundEmitData", menuName = "Scriptable Objects/Audio/Sounds/SoundEmitData", order = 1)]
 public class SoundEmitData : ScriptableObject
 {
     public float SoundRadius;

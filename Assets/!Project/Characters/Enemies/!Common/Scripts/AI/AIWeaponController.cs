@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.Events;
-using GenderMayhem.Actions;
 using System.Collections;
 
 public class AIWeaponController : MonoBehaviour
@@ -31,14 +30,14 @@ public class AIWeaponController : MonoBehaviour
         AI.Agent.ItemManager.ItemPickedUp += () => { if (AI.Agent.ItemManager.Item is Gun gun)
             gun.AmmoIsOut += () => Reload(); };
         //неправильно
-        //AI.Agent.ItemManager.ItemThrowed += () => { if (AI.Agent.ItemManager.Item is Gun gun) gun.AmmoIsOut -= () => AI.Agent.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(WeaponAction.Reload); };
+        //AI.Agent.ItemManager.ItemThrowed += () => { if (AI.Agent.ItemManager.Item is Gun gun) gun.AmmoIsOut -= () => AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload); };
 
         if (AI.Agent.ItemManager.Item is Gun gun)
             gun.AmmoIsOut += () => Reload();
     }
 
     private void Reload() =>
-        AI.Agent.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(WeaponAction.Reload);
+        AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload);
 
     private IEnumerator TryPickUp()
     {
@@ -69,14 +68,14 @@ public class AIWeaponController : MonoBehaviour
     private void Attack()
     {
         if (AI.Agent.WeaponController.IsCooldown) return;
-        if (AI.Agent.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(ItemAction.Use))
+        if (AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.Use))
             Used.Invoke();
     }
 
     private void CancelAttack()
     {
         if (_tryAttackCoroutine != null) StopCoroutine(_tryAttackCoroutine);
-        if (AI.Agent.ItemManager.Item.ActionEventsGroup.InvokeSuitableActions(ItemAction.UseCanceled))
+        if (AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.UseCanceled))
             UseCanceled.Invoke();
     }
 }
