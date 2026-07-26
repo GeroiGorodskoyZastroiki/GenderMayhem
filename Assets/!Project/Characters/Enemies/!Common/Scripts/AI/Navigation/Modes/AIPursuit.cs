@@ -10,7 +10,7 @@ public class AIPursuit : AINavigationMode
     {
         //Navigation.AI.Agent.ItemManager.ItemChanged += () => { if (Navigation.AI.Agent.ItemManager.Item is Weapon weapon) _dynamicStoppingDistance.Value = weapon.AttackDistance; };
         //Navigation.AI.Detection.TargetGameObjectDetected
-        Started += () => { if (Navigation.AI.Agent.ItemManager.Item is Weapon weapon) _dynamicStoppingDistance.Value = weapon.AttackDistance; };
+        Started += () => { if (Navigation.AI.Agent.ItemManager.Item.GetComponent<IWeapon>() is { } weapon) _dynamicStoppingDistance.Value = weapon.AttackDistance; };
         Navigation.AI.Detection.TargetGameObjectLost += () => _dynamicStoppingDistance.Value = StoppingDistance;
 
         //is navigating происходит позже, чем обнаруживается цель

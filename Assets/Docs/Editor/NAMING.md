@@ -2,16 +2,19 @@
 
 Правила именования папок и файлов со своей спецификой.
 
+## 📜 Общие правила
+
+- Папки и файлы именуются в **CamelCase**.
+
+## 📄 Имена файлов
+- Схема именования: [AssetName]\_[Descriptor]_[OptionalVariantLetterOrNumber].
+- Если у текстуры нет суффика, то это альбедо.
+
 ## 🗂️ Имена папок
 
-- Папки именуются в **CamelCase**.
 - Все ассеты, которые являются общими для группы префабов стоит хранить в папке !Common. 
 - Список специальных имён папок Unity: [Special Folders](https://docs.unity3d.com/6000.0/Documentation/Manual/SpecialFolders.html).
-
-## 📂 Специальные имена папок
-
 - Префикс `!` в начале имени папки используется как компактный аналог `_` для перемещения папки в самый верх иерархии, например: `!Common`.
-
 
 ## 🧩 Имена префабов
 
@@ -40,9 +43,9 @@
 ✅ PlayerConfig.asset
 ```
 
-**Menu Path:** Атрибут `CreateAssetMenu` должен использовать `menuName` в формате `Scriptable Objects/{НазваниеСистемы}/{НазваниеSO}`.
+**Menu Path:** Атрибут `CreateAssetMenu` должен использовать `menuName` в формате `Scriptable Objects/{НазваниеСистемы}/.../{НазваниеSO}`.
 
 ```
 ✅ [CreateAssetMenu(menuName = "Scriptable Objects/GameTime/GameTimeConfig")]
-❌ [CreateAssetMenu(menuName = "MAD MARKET/GameTime/Config")]
+❌ [CreateAssetMenu(menuName = "GenderMayhem/GameTime/Config")]
 ```

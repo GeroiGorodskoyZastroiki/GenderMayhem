@@ -17,7 +17,7 @@ public class Bullet : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collider)
     {
         if (collider.isTrigger) return;
-        if (collider.GetComponent<Shell>() || collider.GetComponent<Bullet>() || collider.GetComponent<Weapon>()) return; //летит дальше
+        if (collider.GetComponent<Shell>() || collider.GetComponent<Bullet>() || collider.GetComponent<IWeapon>() != null) return; //летит дальше
 
         var character = collider.GetComponentInParent<Character>();
         if (character && collider == character.StateController.TorsoCollider)

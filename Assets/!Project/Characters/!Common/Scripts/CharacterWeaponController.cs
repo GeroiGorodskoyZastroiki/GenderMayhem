@@ -24,11 +24,12 @@ public class CharacterWeaponController : MonoBehaviour
 
     void SubscribeOnAttack()
     {
-        if (Character.ItemManager.Item is Melee melee)
+        var melee = Character.ItemManager.Item.GetComponent<Melee>();
+        if (melee != null)
         {
             melee.Attacked.RemoveListener(StartCooldown);
             melee.Attacked.AddListener(StartCooldown);
-            CooldownTime = melee.CooldownTime;
+            CooldownTime = melee.Data.CooldownTime;
         }
         else CooldownTime = 0;
     }

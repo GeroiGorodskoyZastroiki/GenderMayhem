@@ -29,6 +29,36 @@ public abstract class CharacterHealth : MonoBehaviour
         Character.Body.Torso.GetComponent<SpriteRenderer>().sortingOrder = IsAlive ? 1 : 0;
     }
 
+    /// <summary>
+    /// Обработка столкновений с предметами: нокдаун при ударе тяжёлым/быстрым предметом по торсу.
+    /// Логика перенесена с объекта (Item) на субъект (Character).
+    /// </summary>
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        // Коллайдер предмета может быть как collider, так и otherCollider — проверяем оба
+        Item item = collision.collider.GetComponentInParent<Item>();
+        Collider2D myCollider = collision.otherCollider;
+
+        if (item == null)
+        {
+            item = collision.otherCollider.GetComponentInParent<Item>();
+            myCollider = collision.collider;
+        }
+
+        if (item == null) return;
+        if (myCollider != Character.StateController.TorsoCollider) return;
+        if (!IsAlive) return;
+
+        var itemRigidbody = item.Rigidbody;
+        var lastTouched = item.GetComponent<LastRigidbody>();
+        if (itemRigidbody.linearVelocity.magnitude * itemRigidbody.mass > KnockdownForce
+            && lastTouched != null
+            && lastTouched.LastCollidedRigidbody != Character.Rigidbody)
+        {
+            FallUnconscious(collision.contacts[0].point);
+        }
+    }
+
     public virtual void Die(Vector2 point)
     {
         if (_invulnerable) return;

@@ -70,11 +70,15 @@ public class AIDetection : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (AI.Agent.ItemManager.Item is Fists) DetectTarget<Weapon>("Items");
+        // Fists = Melee компонент с Id == WeaponId.Fists.
+        // Ищем оружие для подбора, только если у нас кулаки (или нет оружия).
+        var melee = AI.Agent.ItemManager.Item.GetComponent<Melee>();
+        if (melee != null && melee.Data.Id == WeaponId.Fists)
+            DetectTarget<IWeapon>("Items");
         DetectTarget<Player>("Characters");
     }
 
-    private void DetectTarget<T>(string targetLayer) where T : MonoBehaviour
+    private void DetectTarget<T>(string targetLayer) where T : class
     {
         if (DetectCoroutine != null) return;
 
@@ -88,7 +92,8 @@ public class AIDetection : MonoBehaviour
             return;
         }
 
-        target = target.GetComponentInParent<T>().gameObject;
+        if (target.GetComponentInParent<T>() is Component component)
+            target = component.gameObject;
 
         var hits = Physics2D.LinecastAll(
             AI.Agent.transform.position,

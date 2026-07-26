@@ -11,9 +11,10 @@ public class CharacterMeleeAttack : MonoBehaviour
         var victim = other.GetComponentInParent<Character>();
         if (victim != null && victim.Health.IsAlive && victim.StateController.TorsoCollider == other && Character.StateController.StateId == CharacterStateId.Attack)
         {
-            if (Character.ItemManager.Item is Melee melee)
+            var melee = Character.ItemManager.Item.GetComponent<Melee>();
+            if (melee != null)
             {
-                if (melee.IsLethal) victim.Health.Die(transform.position);
+                if (melee.Data.IsLethal) victim.Health.Die(transform.position);
                 else victim.Health.FallUnconscious(transform.position);
             }
         }

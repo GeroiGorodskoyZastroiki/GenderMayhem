@@ -27,13 +27,13 @@ public class AIWeaponController : MonoBehaviour
         AI.Detection.TargetGameObjectLost += () => { if (_tryAttackCoroutine != null) StopCoroutine(_tryAttackCoroutine); };
         AI.Detection.TargetGameObjectLost += CancelAttack;
 
-        AI.Agent.ItemManager.ItemPickedUp += () => { if (AI.Agent.ItemManager.Item is Gun gun)
+        AI.Agent.ItemManager.ItemPickedUp += () => { if (AI.Agent.ItemManager.Item.GetComponent<Gun>() is { } gun)
             gun.AmmoIsOut += () => Reload(); };
         //неправильно
         //AI.Agent.ItemManager.ItemThrowed += () => { if (AI.Agent.ItemManager.Item is Gun gun) gun.AmmoIsOut -= () => AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload); };
 
-        if (AI.Agent.ItemManager.Item is Gun gun)
-            gun.AmmoIsOut += () => Reload();
+        if (AI.Agent.ItemManager.Item.GetComponent<Gun>() is { } currentGun)
+            currentGun.AmmoIsOut += () => Reload();
     }
 
     private void Reload() =>
@@ -44,7 +44,8 @@ public class AIWeaponController : MonoBehaviour
         while (true)
         {
             AI.Agent.ItemManager.PickUp();
-            if (AI.Agent.ItemManager.Item is not Fists) yield break;
+            var melee = AI.Agent.ItemManager.Item.GetComponent<Melee>();
+            if (melee == null || melee.Data.Id != WeaponId.Fists) yield break;
             yield return null;
         }
     }
@@ -53,9 +54,10 @@ public class AIWeaponController : MonoBehaviour
     {
         while (true && AI.Agent.ItemManager.Item)
         {
-            if (AI.Agent.ItemManager.Item is Gun && AI.Rotation.IsAimed)
+            var item = AI.Agent.ItemManager.Item;
+            if (item.GetComponent<Gun>() != null && AI.Rotation.IsAimed)
                 Attack();
-            if (AI.Agent.ItemManager.Item is Melee && //ошибка
+            if (item.GetComponent<Melee>() != null &&
                 Vector3.Distance(transform.position, AI.Detection.TargetGameObject.transform.position) < AI.NavMeshAgent.stoppingDistance + 5)
             {
                 yield return new WaitForSeconds(MeleeAttackDelay);

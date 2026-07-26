@@ -20,7 +20,7 @@ public class CharacterItemManager : MonoBehaviour
     #region References
     [HideInInspector] public Character Character;
     public Item Item;
-    [SerializeField] private Weapon _fists;
+    [SerializeField] private Item _fists;
     [OnValueChanged("SetUpStarterItem"), SerializeField] private GameObject _starterItem;
     #endregion
 
@@ -45,16 +45,18 @@ public class CharacterItemManager : MonoBehaviour
         GameObject nearestWeapon = null;
         float nearestDistance = float.MaxValue;
 
-        Weapon[] weapons = FindObjectsByType<Weapon>();
-        foreach (Weapon weapon in weapons)
+        // Ищем предметы-оружие: Item + компонент IWeapon (Gun/Melee)
+        Item[] items = FindObjectsByType<Item>();
+        foreach (Item item in items)
         {
-            if (weapon.transform.GetComponentInParent<Character>() != null) continue;
-            if (Physics2D.Linecast(weapon.transform.GetComponent<Item>().Collider.ClosestPoint(Character.transform.position), Character.transform.position, LayerMask.GetMask("Obstacles")).collider != null) continue;
+            if (item.GetComponent<IWeapon>() == null) continue; // не оружие
+            if (item.transform.GetComponentInParent<Character>() != null) continue;
+            if (Physics2D.Linecast(item.Collider.ClosestPoint(Character.transform.position), Character.transform.position, LayerMask.GetMask("Obstacles")).collider != null) continue;
 
-            float distance = Vector3.Distance(transform.position, weapon.transform.position);
+            float distance = Vector3.Distance(transform.position, item.transform.position);
             if (distance <= _pickUpDistance && distance < nearestDistance)
             {
-                nearestWeapon = weapon.gameObject;
+                nearestWeapon = item.gameObject;
                 nearestDistance = distance;
             }
         }
@@ -77,7 +79,7 @@ public class CharacterItemManager : MonoBehaviour
         Item.Rigidbody.simulated = false;
         Item.transform.parent = Character.StateController.WeaponPoint;
         Item.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        Item.AudioSource.PlayOneShot(Item.PickUpSound);
+        Item.AudioSource.PlayOneShot(Item.Data.PickUpSound);
 
         ItemChanged?.Invoke();
         ItemPickedUp?.Invoke();
@@ -94,7 +96,7 @@ public class CharacterItemManager : MonoBehaviour
         Item.transform.SetParent(null, true);
         Item.Rigidbody.AddForce(_throwForce * new Vector2(transform.right.x, transform.right.y).normalized, ForceMode2D.Impulse);
         Item.Rigidbody.AddTorque(_throwTorque, ForceMode2D.Impulse);
-        Item.AudioSource.PlayOneShot(Item.ThrowSound);
+        Item.AudioSource.PlayOneShot(Item.Data.ThrowSound);
         Item = _fists;
 
         ItemChanged?.Invoke();

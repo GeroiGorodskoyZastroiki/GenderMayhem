@@ -27,8 +27,8 @@ public class AIRotation : MonoBehaviour
 
     private void AddListeners()
     {
-        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && AI.Agent.ItemManager.Item is Melee) StartRotation(RotateToAimAt(AI.Detection.TargetGameObject)); };
-        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && AI.Agent.ItemManager.Item is Gun) StartRotation(RotateToAimAheadOf(AI.Detection.TargetGameObject)); };
+        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && AI.Agent.ItemManager.Item.GetComponent<Melee>() != null) StartRotation(RotateToAimAt(AI.Detection.TargetGameObject)); };
+        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && AI.Agent.ItemManager.Item.GetComponent<Gun>() != null) StartRotation(RotateToAimAheadOf(AI.Detection.TargetGameObject)); };
         AI.Navigation.Search.Started += () => StartRotation(RotateToMoveDirection());
         AI.Navigation.Patrol.Started += () => StartRotation(RotateToMoveDirection());
         AI.Navigation.MoveTo.Started += () => StartRotation(RotateToMoveDirection());
@@ -95,7 +95,7 @@ public class AIRotation : MonoBehaviour
         {
             // Предсказание позиции
             float distance = Vector3.Distance(transform.position, target.transform.position);
-            float travelTime = distance / ((Gun)AI.Agent.ItemManager.Item).GunUtilities.Bullet.GetComponent<Bullet>().Force;
+            float travelTime = distance / AI.Agent.ItemManager.Item.GetComponent<Gun>().GunUtilities.Bullet.GetComponent<Bullet>().Force;
             _lastPredictedPosition = target.transform.position + (Vector3)target.GetComponent<Rigidbody2D>().linearVelocity * travelTime;
 
             // Поворот к цели

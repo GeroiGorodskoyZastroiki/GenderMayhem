@@ -30,7 +30,8 @@ public class CharacterStateController : MonoBehaviour
 
     private void Update()
     {
-        if (Character.AvoidList.Colliders.Count > 0 || (Character.ItemManager.Item is Gun gun && gun.IsReloading))
+        var gun = Character.ItemManager.Item.GetComponent<Gun>();
+        if (Character.AvoidList.Colliders.Count > 0 || (gun != null && gun.IsReloading))
             StateId = CharacterStateId.Avoid;
         else if (StateId == CharacterStateId.Avoid)
             StateId = CharacterStateId.Idle;
@@ -38,21 +39,23 @@ public class CharacterStateController : MonoBehaviour
 
     void SetWeaponId()
     {
-        if (Enum.TryParse(((Weapon)Character.ItemManager.Item).GetType().Name, out WeaponId weaponId))
-            WeaponId = weaponId;
+        // Id берётся из компонента IWeapon (Gun/Melee), если он есть на предмете.
+        var weapon = Character.ItemManager.Item.GetComponent<IWeapon>();
+        if (weapon != null)
+            WeaponId = weapon.Id;
         else
-            throw new ArgumentException($"Weapon type '{((Weapon)Character.ItemManager.Item).GetType().Name}' not found in WeaponId enum.");
+            throw new ArgumentException($"Item '{Character.ItemManager.Item.GetType().Name}' is not a weapon (no IWeapon component).");
     }
 
     public void OnAltUsed()
     {
-        if (Character.ItemManager.Item is Gun)
+        if (Character.ItemManager.Item.GetComponent<Gun>() != null)
             StateId = CharacterStateId.Attack;
     }
 
     public void OnUsed()
     {
-        if (Character.ItemManager.Item is Melee)
+        if (Character.ItemManager.Item.GetComponent<Melee>() != null)
             StateId = CharacterStateId.Attack;
     }
 

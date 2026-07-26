@@ -33,8 +33,9 @@ public class Glass : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.TryGetComponent(out Weapon weapon))
-            if (weapon.Rigidbody.linearVelocity.magnitude > 20)
+        // Оружие = Item + IWeapon компонент (Gun/Melee)
+        if (collision.collider.TryGetComponent(out Item item) && item.GetComponent<IWeapon>() != null)
+            if (item.Rigidbody.linearVelocity.magnitude > 20)
                 BreakGlass();
     }
 

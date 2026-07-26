@@ -1920,7 +1920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: EventsGroup.Events.Array.data[0].Value
-      value: -2
+      value: 1949937168496984183
       objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: 'managedReferences[1949937168496984155]'
@@ -1935,6 +1935,10 @@ PrefabInstance:
       value: Assembly-CSharp AISense
       objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
+      propertyPath: 'managedReferences[1949937168496984183]'
+      value: Assembly-CSharp AISense
+      objectReference: {fileID: 0}
+    - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: managedReferences[1949937168496984155].value__
       value: 0
       objectReference: {fileID: 0}
@@ -1944,6 +1948,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: managedReferences[1949937168496984157].value__
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
+      propertyPath: managedReferences[1949937168496984183].value__
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
@@ -1968,12 +1976,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: EventsGroup.Events.Array.data[0].Event._PersistentCalls.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
+      propertyPath: EventsGroup.Events.Array.data[0].Event._PersistentCalls.Array.data[0]._Target
+      value: 
+      objectReference: {fileID: 197642560}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: EventsGroup.Events.Array.data[0].Event._PersistentCalls.Array.data[1]._Target
       value: 
       objectReference: {fileID: 197642560}
+    - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
+      propertyPath: EventsGroup.Events.Array.data[0].Event._PersistentCalls.Array.data[0]._MemberName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 573035071267830833, guid: 3dfc21bbe43ef2945820692ece5996d1, type: 3}
       propertyPath: EventsGroup.Events.Array.data[0].Event._PersistentCalls.Array.data[1]._MemberName
       value: Attack
