@@ -3,7 +3,7 @@ using Sirenix.OdinInspector;
 
 public class PlayerMovement : MonoBehaviour
 {
-    #region Values
+    #region Data
     public int MovementSpeed;
     [ReadOnly] public Vector2 MovementDirection;
     #endregion
@@ -22,7 +22,8 @@ public class PlayerMovement : MonoBehaviour
     {
         //Player.Rigidbody.linearVelocity = new Vector2(MovementDirection.x * MovementSpeed, MovementDirection.y * MovementSpeed);
         Player.Rigidbody.AddForce(new Vector2(MovementDirection.x * MovementSpeed, MovementDirection.y * MovementSpeed) * 1000f, ForceMode2D.Force);
-        if (MovementDirection.magnitude == 0) Player.Rigidbody.linearVelocity = Vector2.zero;
+        if (MovementDirection.magnitude == 0) 
+            Player.Rigidbody.linearVelocity = Vector2.zero;
     }
 
     void Rotate()

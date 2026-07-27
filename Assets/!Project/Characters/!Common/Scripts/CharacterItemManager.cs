@@ -6,7 +6,7 @@ using UnityEditor;
 
 public class CharacterItemManager : MonoBehaviour
 {
-    #region Values
+    #region Data
     [SerializeField] private float _pickUpDistance;
     [SerializeField] private float _throwForce;
     [SerializeField] private float _throwTorque;

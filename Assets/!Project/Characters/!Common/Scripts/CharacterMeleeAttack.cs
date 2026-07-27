@@ -2,9 +2,7 @@ using UnityEngine;
 
 public class CharacterMeleeAttack : MonoBehaviour
 {
-    #region References
     [HideInInspector] public Character Character;
-    #endregion
 
     private void OnTriggerStay2D(Collider2D other)
     {

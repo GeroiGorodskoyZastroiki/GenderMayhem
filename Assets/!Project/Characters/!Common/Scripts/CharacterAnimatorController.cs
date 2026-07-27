@@ -5,9 +5,7 @@ public class CharacterAnimatorController : MonoBehaviour
 {
     public Action<float> AttackAnimationStarted;
 
-    #region References
     [HideInInspector] public Character Character;
-    #endregion
 
     void Update()
     {

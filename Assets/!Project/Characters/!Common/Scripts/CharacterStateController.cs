@@ -5,7 +5,7 @@ using System.Collections;
 
 public class CharacterStateController : MonoBehaviour
 {
-    #region Values
+    #region Data
     public CharacterStateId StateId;
     [field: ReadOnly] public WeaponId WeaponId { get; private set; }
     public PolygonCollider2D TorsoCollider;

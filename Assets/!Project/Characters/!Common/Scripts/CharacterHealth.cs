@@ -5,7 +5,7 @@ using System;
 
 public abstract class CharacterHealth : MonoBehaviour
 {
-    #region Values
+    #region Data
     [SerializeField] private bool _invulnerable = false;
     public float KnockdownForce;
     public float KnockbackForce;

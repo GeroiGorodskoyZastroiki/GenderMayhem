@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerInputManager : MonoBehaviour, InputActions.IPlayerActions
 {
-    #region Values
+    #region Data
     [HideInInspector] public UnityEvent Used, UseCanceled, AltUsed;
     public Vector2 MousePosition { get; private set; }
     #endregion
@@ -61,10 +61,8 @@ public class PlayerInputManager : MonoBehaviour, InputActions.IPlayerActions
     public void OnAltUse(InputAction.CallbackContext context)
     {
         if (context.performed && Player.StateController.StateId == CharacterStateId.Idle)
-        {
             if (Player.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.AltUse))
                 AltUsed.Invoke();
-        }
     }
 
     public void OnPickUp(InputAction.CallbackContext context) { }

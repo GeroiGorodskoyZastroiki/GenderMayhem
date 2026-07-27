@@ -11,7 +11,7 @@ public abstract class Character : MonoBehaviour
     public CharacterItemManager ItemManager { get; protected set; }
     public CharacterStateController StateController { get; protected set; }
     public CharacterHealth Health { get; protected set; }
-    public CharacterWeaponController WeaponController { get; protected set; }
+    public CharacterCombat WeaponController { get; protected set; }
     public ColliderTriggerTagFilter AvoidList { get; protected set; }
     public CharacterMeleeAttack MeleeAttack { get; protected set; }
     public CharacterBody Body { get; protected set; }
@@ -27,7 +27,7 @@ public abstract class Character : MonoBehaviour
         ItemManager = GetComponent<CharacterItemManager>();
         StateController = GetComponent<CharacterStateController>();
         Health = GetComponent<CharacterHealth>();
-        WeaponController = GetComponent<CharacterWeaponController>();
+        WeaponController = GetComponent<CharacterCombat>();
         AvoidList = GetComponentInChildren<ColliderTriggerTagFilter>();
         MeleeAttack = GetComponentInChildren<CharacterMeleeAttack>();
         Body = GetComponent<CharacterBody>();

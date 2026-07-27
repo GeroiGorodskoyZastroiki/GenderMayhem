@@ -3,9 +3,9 @@ using System.Collections;
 using Sirenix.OdinInspector;
 using System;
 
-public class CharacterWeaponController : MonoBehaviour
+public class CharacterCombat : MonoBehaviour
 {
-    #region Values
+    #region Data
     [ReadOnly] public bool IsCooldown;
     public float CooldownTime;
     public event Action CooldownEnded;

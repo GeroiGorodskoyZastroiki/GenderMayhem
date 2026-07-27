@@ -1,13 +1,13 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewLayerChangerData", menuName = "Scriptable Objects/Items/LayerChangerData")]
-public class LayerChangerDataSO : ScriptableObject
+[CreateAssetMenu(fileName = "ItemLayerChangerData", menuName = "Scriptable Objects/Items/ItemLayerChangerData")]
+public class ItemLayerChangerDataSO : ScriptableObject
 {
     [Tooltip("Минимальная скорость для сна (отключения симуляции физики)")]
     [Min(0f)]
     public float SleepVelocity = 0.1f;
 
-    [Tooltip("Скорость, при которой предмет перестаёт игнорировать столкновения")]
+    [Tooltip("Скорость, при которой предмет начинает игнорировать столкновения")]
     [Min(0f)]
     public float IgnoreVelocity = 30f;
 

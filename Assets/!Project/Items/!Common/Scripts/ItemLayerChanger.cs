@@ -1,10 +1,10 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class LayerChanger : MonoBehaviour
+public class ItemLayerChanger : MonoBehaviour
 {
-    [SerializeField] private LayerChangerDataSO _layerChangerData;
-    public LayerChangerDataSO Data => _layerChangerData;
+    [SerializeField] private ItemLayerChangerDataSO _layerChangerData;
+    public ItemLayerChangerDataSO Data => _layerChangerData;
 
     private void FixedUpdate()
     {

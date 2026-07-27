@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ColliderTriggerTagFilter : MonoBehaviour
 {
-    #region Values
+    #region Data
     [ReadOnly] public List<Collider2D> Colliders = new();
     #endregion
 
