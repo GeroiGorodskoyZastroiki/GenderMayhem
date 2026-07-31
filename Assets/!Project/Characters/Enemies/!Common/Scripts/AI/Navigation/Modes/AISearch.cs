@@ -4,7 +4,8 @@ using System.Collections;
 
 public partial class AISearch : AINavigationMode
 {
-    [HideInInspector] public Enemy Agent;
+    // Enemy больше не используется - DI через VContainer
+    // [HideInInspector] public Enemy Agent;
     [SerializeField] private Vector3 _searchPosition;
     [SerializeField] private int _searchPointsCount = 3;
     [SerializeField] private float _searchWaitTime = 0.1f;

@@ -103,7 +103,7 @@ public class FolderSelectionHelper
         }
 
         //Get the path to the asset
-        path = AssetDatabase.GetAssetPath(obj.GetEntityId());
+        path = AssetDatabase.GetAssetPath(obj.GetInstanceID());
 
         //If the asset is a directory (i.e a folder)
         if (path.Length > 0 && Directory.Exists(path))

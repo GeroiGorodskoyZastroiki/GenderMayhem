@@ -4,7 +4,8 @@ using UnityEngine.AI;
 public class AIBehaviour: MonoBehaviour
 {
     #region References
-    [HideInInspector] public Enemy Agent;
+    // Enemy больше не используется - DI через VContainer
+    // [HideInInspector] public Enemy Agent;
     [HideInInspector] public NavMeshAgent NavMeshAgent;
     [HideInInspector] public AIMovement Movement;
     [HideInInspector] public AINavigation Navigation;

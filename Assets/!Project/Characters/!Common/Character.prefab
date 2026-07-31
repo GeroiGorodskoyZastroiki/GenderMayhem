@@ -219,6 +219,7 @@ GameObject:
   - component: {fileID: 2335699261410331719}
   - component: {fileID: 2059025463604269241}
   - component: {fileID: -6784073650192189678}
+  - component: {fileID: 6383665629305980577}
   - component: {fileID: 7917002332989594765}
   - component: {fileID: 7660532431483300520}
   - component: {fileID: 2280342119234328695}
@@ -262,7 +263,6 @@ MonoBehaviour:
   Head: {fileID: 482268990961020851}
   Torso: {fileID: 2071234082576100392}
   Legs: {fileID: 8560590453206253152}
-  Character: {fileID: 0}
 --- !u!114 &1230133410135110988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275,7 +275,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2d2b8753e052ce45936890e3501d7d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Character: {fileID: 0}
 --- !u!114 &2335699261410331719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,12 +287,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdfee3fac44669c41ba277940186de6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _pickUpDistance: 35
-  _throwForce: 500
-  _throwTorque: 500
-  Character: {fileID: 0}
-  Item: {fileID: 6740073045893077235}
-  _fists: {fileID: 6740073045893077235}
+  <DataSO>k__BackingField: {fileID: 0}
+  Item: {fileID: 0}
+  _fists: {fileID: 0}
+  _starterItem: {fileID: 0}
 --- !u!114 &2059025463604269241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,9 +303,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c52aa39fed18134989461dc20a233b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  IsCooldown: 0
-  CooldownTime: 0
-  Character: {fileID: 0}
 --- !u!114 &-6784073650192189678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321,12 +315,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22d9da560256819439f3f86968b092d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StateId: 0
-  TorsoCollider: {fileID: 5617571445286105248}
-  AttackCollider: {fileID: 695899834292155802}
-  AvoidCollider: {fileID: 3593156924925266668}
-  WeaponPoint: {fileID: 3151917603023310356}
-  Character: {fileID: 0}
+  <DataSO>k__BackingField: {fileID: 0}
+--- !u!114 &6383665629305980577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171868502133147323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36810065c4d281d43a13b182099390ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <DataSO>k__BackingField: {fileID: 11400000, guid: 64ab36ba120fb8a4f8348052e907fcc5, type: 2}
 --- !u!82 &7917002332989594765
 AudioSource:
   m_ObjectHideFlags: 0
@@ -769,7 +771,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 290b4641f80e77b44b5b165ce4e2a661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Character: {fileID: 0}
 --- !u!1 &6476205344310350172
 GameObject:
   m_ObjectHideFlags: 0
@@ -957,7 +958,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8099594120611878153, guid: 028d077bcd5a492459cfd067382f1161, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -967,14 +969,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9145222723228679379, guid: 028d077bcd5a492459cfd067382f1161, type: 3}
   m_PrefabInstance: {fileID: 3309588591068155386}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6740073045893077235 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8099594120611878153, guid: 028d077bcd5a492459cfd067382f1161, type: 3}
-  m_PrefabInstance: {fileID: 3309588591068155386}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43a7a34c65a591b4baee77dcd5b1d0b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

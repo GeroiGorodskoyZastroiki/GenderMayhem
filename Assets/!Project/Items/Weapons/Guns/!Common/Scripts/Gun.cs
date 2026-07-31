@@ -102,7 +102,7 @@ public class Gun : MonoBehaviour, IWeapon
 
     private void OnAttacked()
     {
-        if (GetComponentInParent<Player>() != null) GetComponent<CameraShakeSource>().Shake();
+        if (GetComponentInParent<PlayerLifetimeScope>() != null) GetComponent<CameraShakeSource>().Shake();
         Attacked.Invoke();
     }
 

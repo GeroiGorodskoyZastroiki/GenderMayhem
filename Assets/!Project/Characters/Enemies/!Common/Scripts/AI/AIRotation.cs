@@ -17,23 +17,28 @@ public class AIRotation : MonoBehaviour
 
     #region References
     [HideInInspector] public AIBehaviour AI;
+    private CharacterItemManager _itemManager;
+    private CharacterHealth _health;
     #endregion
 
     void Start()
     {
+        _itemManager = GetComponentInParent<CharacterItemManager>();
+        _health = GetComponentInParent<CharacterHealth>();
         AddListeners();
         StartRotation(RotateToMoveDirection());
     }
 
     private void AddListeners()
     {
-        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && AI.Agent.ItemManager.Item.GetComponent<Melee>() != null) StartRotation(RotateToAimAt(AI.Detection.TargetGameObject)); };
-        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && AI.Agent.ItemManager.Item.GetComponent<Gun>() != null) StartRotation(RotateToAimAheadOf(AI.Detection.TargetGameObject)); };
+        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && _itemManager != null && _itemManager.Item.GetComponent<Melee>() != null) StartRotation(RotateToAimAt(AI.Detection.TargetGameObject)); };
+        AI.Navigation.Pursuit.Started += () => { if (AI.Detection.LoseCoroutine == null && _itemManager != null && _itemManager.Item.GetComponent<Gun>() != null) StartRotation(RotateToAimAheadOf(AI.Detection.TargetGameObject)); };
         AI.Navigation.Search.Started += () => StartRotation(RotateToMoveDirection());
         AI.Navigation.Patrol.Started += () => StartRotation(RotateToMoveDirection());
         AI.Navigation.MoveTo.Started += () => StartRotation(RotateToMoveDirection());
         AI.Detection.TargetGameObjectLost += () => StartRotation(RotateToMoveDirection());
-        AI.Agent.Health.StoodUp += () => StartRotation(RotateAround(360f));
+        if (_health != null)
+            _health.Data.StoodUp += () => StartRotation(RotateAround(360f));
     }
 
     void OnDisable()
@@ -95,7 +100,7 @@ public class AIRotation : MonoBehaviour
         {
             // Предсказание позиции
             float distance = Vector3.Distance(transform.position, target.transform.position);
-            float travelTime = distance / AI.Agent.ItemManager.Item.GetComponent<Gun>().GunUtilities.Bullet.GetComponent<Bullet>().Force;
+            float travelTime = distance / _itemManager.Item.GetComponent<Gun>().GunUtilities.Bullet.GetComponent<Bullet>().Force;
             _lastPredictedPosition = target.transform.position + (Vector3)target.GetComponent<Rigidbody2D>().linearVelocity * travelTime;
 
             // Поворот к цели

@@ -28,20 +28,24 @@ public class Door : MonoBehaviour
 
     private void KnockEnemy(Collision2D collision)
     {
-        Enemy enemy = collision.collider.GetComponentInParent<Enemy>();
-        if (enemy && _rb.linearVelocity.magnitude * _rb.mass > enemy.Health.KnockdownForce &&
-            _lastrb.LastCollidedRigidbody != null && _lastrb.LastCollidedRigidbody.GetComponentInParent<Character>() != enemy &&
-            !_lastrb.LastCollidedRigidbody.GetComponentInParent<Character>().Health.IsUnconscious)
+        var enemyScope = collision.collider.GetComponentInParent<EnemyLifetimeScope>();
+        var enemyHealth = enemyScope != null ? enemyScope.GetComponentInChildren<CharacterHealth>() : null;
+        var characterRb = _lastrb.LastCollidedRigidbody?.GetComponentInParent<Rigidbody2D>();
+        var characterHealth = characterRb != null ? characterRb.GetComponentInParent<CharacterHealth>() : null;
+
+        if (enemyScope != null && enemyHealth != null && characterHealth != null &&
+            _rb.linearVelocity.magnitude * _rb.mass > enemyHealth.StaticDataSO.Data.KnockdownForce &&
+            _lastrb.LastCollidedRigidbody != null && characterHealth.Data.IsAlive)
         {
-            enemy.Health.FallUnconscious(collision.contacts[0].point);
+            enemyHealth.FallUnconscious(collision.contacts[0].point);
             _audioSource.PlayOneShot(_punchSound);
         }
     }
-    
+
     private void Creak(Collision2D collision)
     {
-        Character character = collision.collider.GetComponentInParent<Character>();
-        if (character && _rb.linearVelocity.magnitude > _creakVelocity && _creakChance > Random.value)
+        var characterHealth = collision.collider.GetComponentInParent<CharacterHealth>();
+        if (characterHealth && _rb.linearVelocity.magnitude > _creakVelocity && _creakChance > Random.value)
             _audioSource.PlayOneShot(_creakSound);
     }
 

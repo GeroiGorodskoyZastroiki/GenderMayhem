@@ -1,10 +1,13 @@
 using UnityEngine;
+using VContainer;
 
 public class EnemyHealth : CharacterHealth
 {
-    protected override void ChangeComponentsState(bool state)
-    {
-        ((Enemy)Character).AI.enabled = state;
-        base.ChangeComponentsState(state);
-    }
+    //[Inject] private AIBehaviour _ai;
+
+    // protected override void ChangeComponentsState(bool state)
+    // {
+    //     base.ChangeComponentsState(state);
+    //     _ai.enabled = state;
+    // }
 }

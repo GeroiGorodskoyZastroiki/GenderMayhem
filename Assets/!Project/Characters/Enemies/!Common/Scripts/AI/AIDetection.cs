@@ -17,8 +17,8 @@ public class AIDetection : MonoBehaviour
 
     [SerializeField] private float _playerDetectionTime = 1f;
     [SerializeField] private float _playerLostDelay = 2f;
-    [SerializeField] private float _weaponDetectionTime = 0.2f;
-    [SerializeField] private float _weaponLostDelay = 0f;
+    //[SerializeField] private float _weaponDetectionTime = 0.2f;
+    //[SerializeField] private float _weaponLostDelay = 0f;
 
     public Coroutine LoseCoroutine;
     public Coroutine DetectCoroutine;
@@ -49,7 +49,9 @@ public class AIDetection : MonoBehaviour
     void Start()
     {
         Hearing.SoundDetected += (target, emitType) => OnSoundDetected(target, AITarget.Sound);
-        AI.Agent.ItemManager.ItemPickedUp += () => { if (AI.Agent.ItemManager.Item.gameObject == TargetGameObject) { Debug.Log("hhhh"); LoseTarget(); } };
+        var itemManager = GetComponentInParent<CharacterItemManager>();
+        if (itemManager != null)
+            itemManager.StaticDataSO.Data.ItemPickedUp += () => { if (itemManager.Item.gameObject == TargetGameObject) { Debug.Log("hhhh"); LoseTarget(); } };
     }
 
     void OnEnable()
@@ -72,10 +74,14 @@ public class AIDetection : MonoBehaviour
     {
         // Fists = Melee компонент с Id == WeaponId.Fists.
         // Ищем оружие для подбора, только если у нас кулаки (или нет оружия).
-        var melee = AI.Agent.ItemManager.Item.GetComponent<Melee>();
-        if (melee != null && melee.Data.Id == WeaponId.Fists)
-            DetectTarget<IWeapon>("Items");
-        DetectTarget<Player>("Characters");
+        var itemManager = GetComponentInParent<CharacterItemManager>();
+        if (itemManager != null)
+        {
+            var melee = itemManager.Item.GetComponent<Melee>();
+            if (melee != null && melee.Data.Id == WeaponId.Fists)
+                DetectTarget<IWeapon>("Items");
+        }
+        DetectTarget<PlayerLifetimeScope>("Characters");
     }
 
     private void DetectTarget<T>(string targetLayer) where T : class
@@ -96,7 +102,7 @@ public class AIDetection : MonoBehaviour
             target = component.gameObject;
 
         var hits = Physics2D.LinecastAll(
-            AI.Agent.transform.position,
+            AI.transform.position,
             target.transform.position,
             LayerMask.GetMask(targetLayer, "Obstacles")
         );
@@ -114,7 +120,7 @@ public class AIDetection : MonoBehaviour
 
             if (TargetGameObject != target) //обнаружили новую цель
             {
-                AITarget targetType = typeof(T) == typeof(Player) ? AITarget.VisionPlayer : AITarget.VisionWeapon;
+                AITarget targetType = typeof(T) == typeof(PlayerLifetimeScope) ? AITarget.VisionPlayer : AITarget.VisionWeapon;
                 DetectCoroutine = StartCoroutine(DetectTargetCoroutine(target, targetType, _playerDetectionTime));
             }
         }
@@ -152,17 +158,19 @@ public class AIDetection : MonoBehaviour
 
     private bool HasDirectVisionToTarget(GameObject target)
     {
-        if (target.GetComponent<Player>() && target.GetComponent<Player>().enabled == false) return false; //костыль
+        var playerScope = target.GetComponent<PlayerLifetimeScope>();
+        var playerInput = playerScope != null ? playerScope.GetComponentInChildren<PlayerInputManager>() : null;
+        if (playerScope != null && playerInput != null && playerInput.enabled == false) return false; //костыль
 
         var hits = Physics2D.LinecastAll(
-            AI.Agent.transform.position,
+            AI.transform.position,
             target.transform.position,
             LayerMask.GetMask(_targetLayer, "Obstacles")
         );
 
         foreach (var hit in hits)
         {
-            if (hit.transform == AI.Agent.transform || hit.transform.IsChildOf(AI.Agent.transform)) continue;
+            if (hit.transform == AI.transform || hit.transform.IsChildOf(AI.transform)) continue;
             if (hit.transform == target.transform || hit.transform.IsChildOf(target.transform)) return true;
             else break;
         }

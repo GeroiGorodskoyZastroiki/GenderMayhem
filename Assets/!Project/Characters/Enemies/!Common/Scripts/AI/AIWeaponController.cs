@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
+using VContainer;
 
 public class AIWeaponController : MonoBehaviour
 {
@@ -12,49 +13,57 @@ public class AIWeaponController : MonoBehaviour
 
     #region References
     [HideInInspector] public AIBehaviour AI;
+    private CharacterStateController _stateController;
+    private CharacterItemManager _itemManager;
+    [Inject] private CharacterCombatData _combatData;
     #endregion
 
     private void Start()
     {
+        _stateController = GetComponentInParent<CharacterStateController>();
+        _itemManager = GetComponentInParent<CharacterItemManager>();
         AddListeners();
     }
 
     private void AddListeners()
     {
-        Used.AddListener(AI.Agent.StateController.OnUsed);
+        //Used.AddListener(_stateController.OnUsed);
 
-        AI.Detection.TargetGameObjectDetected += (targetType) => { if (targetType == AITarget.VisionPlayer) _tryAttackCoroutine = StartCoroutine(TryAttack()); if (targetType == AITarget.VisionWeapon) StartCoroutine(TryPickUp());};
+        //AI.Detection.TargetGameObjectDetected += (targetType) => { if (targetType == AITarget.VisionPlayer) _tryAttackCoroutine = StartCoroutine(TryAttack()); if (targetType == AITarget.VisionWeapon) StartCoroutine(TryPickUp());};
         AI.Detection.TargetGameObjectLost += () => { if (_tryAttackCoroutine != null) StopCoroutine(_tryAttackCoroutine); };
         AI.Detection.TargetGameObjectLost += CancelAttack;
 
-        AI.Agent.ItemManager.ItemPickedUp += () => { if (AI.Agent.ItemManager.Item.GetComponent<Gun>() is { } gun)
-            gun.AmmoIsOut += () => Reload(); };
-        //неправильно
-        //AI.Agent.ItemManager.ItemThrowed += () => { if (AI.Agent.ItemManager.Item is Gun gun) gun.AmmoIsOut -= () => AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload); };
-
-        if (AI.Agent.ItemManager.Item.GetComponent<Gun>() is { } currentGun)
-            currentGun.AmmoIsOut += () => Reload();
-    }
-
-    private void Reload() =>
-        AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload);
-
-    private IEnumerator TryPickUp()
-    {
-        while (true)
+        if (_itemManager != null)
         {
-            AI.Agent.ItemManager.PickUp();
-            var melee = AI.Agent.ItemManager.Item.GetComponent<Melee>();
-            if (melee == null || melee.Data.Id != WeaponId.Fists) yield break;
-            yield return null;
+            _itemManager.StaticDataSO.Data.ItemPickedUp += () => { if (_itemManager.Item.GetComponent<Gun>() is { } gun)
+                gun.AmmoIsOut += () => Reload(); };
+            //неправильно
+            //_itemManager.ItemThrowed += () => { if (_itemManager.Item is Gun gun) gun.AmmoIsOut -= () => _itemManager.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload); };
+
+            if (_itemManager.Item.GetComponent<Gun>() is { } currentGun)
+                currentGun.AmmoIsOut += () => Reload();
         }
     }
 
+    private void Reload() =>
+        _itemManager?.Item.EventsGroup.InvokeSpecificEvents(WeaponAction.Reload);
+
+    // private IEnumerator TryPickUp()
+    // {
+    //     while (true)
+    //     {
+    //         _itemManager?.PickUp();
+    //         var melee = _itemManager?.Item.GetComponent<Melee>();
+    //         if (melee == null || melee.Data.Id != WeaponId.Fists) yield break;
+    //         yield return null;
+    //     }
+    // }
+
     private IEnumerator TryAttack()
     {
-        while (true && AI.Agent.ItemManager.Item)
+        while (true && _itemManager?.Item != null)
         {
-            var item = AI.Agent.ItemManager.Item;
+            var item = _itemManager.Item;
             if (item.GetComponent<Gun>() != null && AI.Rotation.IsAimed)
                 Attack();
             if (item.GetComponent<Melee>() != null &&
@@ -69,15 +78,15 @@ public class AIWeaponController : MonoBehaviour
 
     private void Attack()
     {
-        if (AI.Agent.WeaponController.IsCooldown) return;
-        if (AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.Use))
+        if (_combatData.IsCooldown == true) return;
+        if (_itemManager?.Item.EventsGroup.InvokeSpecificEvents(ItemAction.Use) == true)
             Used.Invoke();
     }
 
     private void CancelAttack()
     {
         if (_tryAttackCoroutine != null) StopCoroutine(_tryAttackCoroutine);
-        if (AI.Agent.ItemManager.Item.EventsGroup.InvokeSpecificEvents(ItemAction.UseCanceled))
+        if (_itemManager?.Item.EventsGroup.InvokeSpecificEvents(ItemAction.UseCanceled) == true)
             UseCanceled.Invoke();
     }
 }

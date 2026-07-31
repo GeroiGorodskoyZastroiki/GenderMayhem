@@ -11,6 +11,7 @@ public class AINavigation : MonoBehaviour
     [HideInInspector] public AIPursuit Pursuit;
     [HideInInspector] public AISearch Search;
     [HideInInspector] public AIMoveTo MoveTo;
+    #nullable enable
     public Action<AINavigationMode?> NavigationModeChanged;
     #endregion
 

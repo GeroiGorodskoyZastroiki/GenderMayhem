@@ -104,6 +104,10 @@ PrefabInstance:
       propertyPath: _autoUpdateColliderComponent
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 969236571992851023, guid: 667dfd4a2277230469f42b728ed0c9f6, type: 3}
+      propertyPath: <DataSO>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 64ab36ba120fb8a4f8348052e907fcc5, type: 2}
     - target: {fileID: 1120061482366147425, guid: 667dfd4a2277230469f42b728ed0c9f6, type: 3}
       propertyPath: m_Size.x
       value: 9
@@ -216,6 +220,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerTest
       objectReference: {fileID: 0}
+    - target: {fileID: 5097662434106307800, guid: 667dfd4a2277230469f42b728ed0c9f6, type: 3}
+      propertyPath: <DataSO>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 9f22179610fe2c14bb8d2cfd2ab4323c, type: 2}
     - target: {fileID: 6243627706749662715, guid: 667dfd4a2277230469f42b728ed0c9f6, type: 3}
       propertyPath: _saveFolder
       value: Assets/Resources/Characters/Players/Test/States
@@ -536,6 +544,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8376164667212444668, guid: 667dfd4a2277230469f42b728ed0c9f6, type: 3}
+      propertyPath: <DataSO>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: f2d61490f1ad60b4fa9d4102bc89500f, type: 2}
+    - target: {fileID: 8470760235354917033, guid: 667dfd4a2277230469f42b728ed0c9f6, type: 3}
+      propertyPath: <DataSO>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: f6dbcc296e0eade4b8109df5c5ce1caa, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

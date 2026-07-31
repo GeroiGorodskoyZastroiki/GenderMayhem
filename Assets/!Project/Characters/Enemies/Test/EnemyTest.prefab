@@ -384,8 +384,42 @@ PrefabInstance:
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[4].y
       value: -5.809017
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8803477610507840662, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
+      propertyPath: Item
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8803477610507840662, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
+      propertyPath: _fists
+      value: 
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1294236452946821206, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
+    - {fileID: 562847276126025762, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5333807965469173354, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1158726466030405130}
   m_SourcePrefab: {fileID: 100100000, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
+--- !u!1 &5016220044367589304 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5333807965469173354, guid: bc38bb2b44a62cd4d84a879d45a5f467, type: 3}
+  m_PrefabInstance: {fileID: 1123735621723556306}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1158726466030405130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5016220044367589304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6469ef046a8b6ea43ba04c54e1c88a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLifetimeScope
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
